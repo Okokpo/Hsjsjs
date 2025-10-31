@@ -1,0 +1,27 @@
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/Okokpo/Halloween/refs/heads/main/Halloween%20Spotlight"))()
+
+local UgcWindow = Library:NewWindow("NoobRoblox")
+
+-- SCRIPT
+local SCRIPTSection = UgcWindow:NewSection("INSTANT RUNE")
+
+-- Button 1: INSTANT RUNE
+SCRIPTSection:CreateButton("INSTANT RUNE", function()
+    for i = 0, 31 do
+        task.spawn(function()
+            local args = {"PQ7_" .. i}
+            local success, err = pcall(function()
+                game:GetService("ReplicatedStorage")
+                    :WaitForChild("Events")
+                    :WaitForChild("PumpkinUpdate")
+                    :InvokeServer(unpack(args))
+            end)
+
+            if success then
+                print("✅ PumpkinUpdate invoked for PQ7_" .. i)
+            else
+                warn("❌ Failed PQ7_" .. i, err)
+            end
+        end)
+    end
+end)
